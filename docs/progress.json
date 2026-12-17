@@ -1,0 +1,176 @@
+{
+ "profile": {
+  "name": "Alejandro",
+  "role": "Training for purple team",
+  "cyberr_referral": "https://cyberr.ai/join/CYBERR-3323-D3DA",
+  "links": [
+   {
+    "name": "LinkedIn",
+    "about": "Experience and recommendations",
+    "url": "https://www.linkedin.com/in/alejandro-nunez-63391a217/"
+   },
+   {
+    "name": "Cyberr",
+    "about": "Profile and posts",
+    "url": "https://cyberr.ai/u/alejandro"
+   },
+   {
+    "name": "GitHub",
+    "about": "Write-ups, rules, lab configs",
+    "url": "https://github.com/Agavion/purple-team-lab"
+   },
+   {
+    "name": "TryHackMe",
+    "about": "Public rank and badges",
+    "url": ""
+   },
+   {
+    "name": "Hack The Box",
+    "about": "Machines and Academy",
+    "url": ""
+   },
+   {
+    "name": "LetsDefend",
+    "about": "SOC alert triage",
+    "url": ""
+   },
+   {
+    "name": "Certifications",
+    "about": "Verification links",
+    "url": ""
+   }
+  ]
+ },
+ "tactics": [
+  {
+   "id": "reconnaissance",
+   "name": "Reconnaissance",
+   "red": false,
+   "blue": false
+  },
+  {
+   "id": "initial-access",
+   "name": "Initial access",
+   "red": false,
+   "blue": false
+  },
+  {
+   "id": "execution",
+   "name": "Execution",
+   "red": false,
+   "blue": false
+  },
+  {
+   "id": "persistence",
+   "name": "Persistence",
+   "red": false,
+   "blue": false
+  },
+  {
+   "id": "privilege-escalation",
+   "name": "Privilege escalation",
+   "red": false,
+   "blue": false
+  },
+  {
+   "id": "defense-evasion",
+   "name": "Defense evasion",
+   "red": false,
+   "blue": false
+  },
+  {
+   "id": "credential-access",
+   "name": "Credential access",
+   "red": false,
+   "blue": false
+  },
+  {
+   "id": "discovery",
+   "name": "Discovery",
+   "red": false,
+   "blue": false
+  },
+  {
+   "id": "lateral-movement",
+   "name": "Lateral movement",
+   "red": false,
+   "blue": false
+  },
+  {
+   "id": "collection",
+   "name": "Collection",
+   "red": false,
+   "blue": false
+  },
+  {
+   "id": "command-and-control",
+   "name": "Command and control",
+   "red": false,
+   "blue": false
+  },
+  {
+   "id": "exfiltration",
+   "name": "Exfiltration",
+   "red": false,
+   "blue": false
+  }
+ ],
+ "stages": {
+  "shared": [
+   {
+    "id": "fundamentals",
+    "name": "Shared fundamentals",
+    "about": "Networking, Linux, Windows and Active Directory, scripting in Python and PowerShell",
+    "target": 8,
+    "done": 0
+   }
+  ],
+  "red": [
+   {
+    "id": "recon-web",
+    "name": "Recon and web attacks",
+    "about": "Nmap, Burp Suite, OWASP Top 10",
+    "target": 6,
+    "done": 0
+   },
+   {
+    "id": "exploit-privesc",
+    "name": "Exploitation and privilege escalation",
+    "about": "Linux and Windows privesc, Metasploit",
+    "target": 6,
+    "done": 0
+   },
+   {
+    "id": "ad-attacks",
+    "name": "Active Directory attacks",
+    "about": "Kerberoasting, pass-the-hash, BloodHound",
+    "target": 5,
+    "done": 0
+   }
+  ],
+  "blue": [
+   {
+    "id": "logs-siem",
+    "name": "Logs and SIEM",
+    "about": "Sysmon, Windows events, Wazuh or Splunk",
+    "target": 6,
+    "done": 0
+   },
+   {
+    "id": "detection-eng",
+    "name": "Detection engineering",
+    "about": "Sigma rules, testing against Atomic Red Team",
+    "target": 6,
+    "done": 0
+   },
+   {
+    "id": "incident-response",
+    "name": "Incident response",
+    "about": "Triage, timelines, memory and disk forensics",
+    "target": 5,
+    "done": 0
+   }
+  ]
+ },
+ "labs": []
+}

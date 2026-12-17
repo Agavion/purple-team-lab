@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alejandro's cyber lab</title>
+<meta name="claude:search" content="A purple team portfolio and learn-in-public website. Every lab pairs an attack with the detection that catches it and the fix that stops it, mapped onto a MITRE ATT&amp;CK coverage board with red, blue and purple cells. It also has red and blue learning tracks, links to verify the author's profiles, a free resource list and a section inviting visitors to join the Cyberr network. Dark plum night theme, like a security researcher's portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#221427;--ink:#fff;--mut:#cfc3d9;--dim:#9a88ad;--red:#ff6b81;--blue:#6aa8ff;--pur:#c39bff;--line:#3a2742}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pur)}
+a:focus-visible{outline:2px solid var(--pur);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-weight:300;font-size:clamp(36px,5.4vw,56px);letter-spacing:-.02em}
+h2{font-weight:300;font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+h3{font-weight:600;font-size:20px;line-height:1.25}
+p{margin:0 0 14px;max-width:66ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.lede{color:var(--mut);font-size:18px}
+.note{color:var(--dim);font-size:14px;margin-top:10px}
+.r{color:var(--red)}.b{color:var(--blue)}.p{color:var(--pur)}
+nav{position:sticky;top:0;z-index:5;background:rgba(26,15,31,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+nav b{font-family:"Inter Tight";font-weight:600;font-size:18px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;padding:10px 0;font-size:15px}
+nav a:hover{color:var(--pur)}
+nav .cta{border:1px solid var(--pur);color:var(--pur);padding:8px 14px;border-radius:999px}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:40px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{margin-bottom:18px}
+.role{display:inline-flex;gap:8px;align-items:center;font-size:15px;color:var(--mut);margin-bottom:18px}
+.role i{width:10px;height:10px;border-radius:50%;background:var(--pur)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--pur);color:#1a0f1f;font-weight:600;text-decoration:none}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--dim)}
+.board{background:#140b18;border:1px solid #4a3154;border-radius:20px;padding:18px;box-shadow:0 30px 60px -30px #000}
+.board header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin-bottom:14px;font-size:14px;color:var(--mut)}
+.board header b{color:var(--ink);font-family:"Inter Tight";font-weight:600;font-size:17px}
+.key{display:flex;gap:14px;flex-wrap:wrap}
+.key span{display:inline-flex;gap:6px;align-items:center}
+.key i{width:12px;height:12px;border-radius:3px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr));gap:8px}
+.cell{border-radius:10px;padding:10px 10px 12px;background:#24162a;border:1px solid #33223b;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.cell b{font-size:13.5px;line-height:1.25;font-weight:600}
+.cell small{font-size:13px;color:var(--dim)}
+.cell .d{display:flex;gap:5px;margin-top:8px}
+.cell .d i{flex:1;height:6px;border-radius:9px;background:#3a2742}
+.cell.red{background:linear-gradient(160deg,#3d1a28,#24162a)}.cell.red .d i:first-child{background:var(--red)}
+.cell.blue{background:linear-gradient(160deg,#18264a,#24162a)}.cell.blue .d i:last-child{background:var(--blue)}
+.cell.both{background:linear-gradient(160deg,#3a2560,#2a1838);border-color:#6a4c95}.cell.both .d i:first-child{background:var(--red)}.cell.both .d i:last-child{background:var(--blue)}
+.cell.both small{color:var(--pur)}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.score div{background:#1f1224;border-radius:10px;padding:10px 12px}
+.score b{display:block;font-family:"Inter Tight";font-weight:300;font-size:30px;line-height:1}
+.score span{font-size:13px;color:var(--mut)}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 40px;margin-top:26px}
+.tracks h3{font-size:24px;font-weight:300;margin-bottom:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 4.2em;gap:4px 14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.row small{display:block;color:var(--mut);font-size:14px}
+.row span{text-align:right;font-family:"Inter Tight";font-size:20px}
+.bar{grid-column:1/-1;height:10px;background:#33213b;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.shared{margin-top:26px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+.shared b{font-family:"Inter Tight";font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:26px}
+.card{background:#1f1224;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--dim)}
+.step{border-left:3px solid;padding:2px 0 2px 12px}
+.step dt{font-size:13.5px;font-weight:600}
+.step dd{margin:2px 0 0;color:var(--mut);font-size:15px}
+.step.a{border-color:var(--red)}.step.a dt{color:var(--red)}
+.step.d{border-color:var(--blue)}.step.d dt{color:var(--blue)}
+.step.h{border-color:var(--pur)}.step.h dt{color:var(--pur)}
+.card dl{margin:0;display:grid;gap:12px}
+.card .v{margin-top:auto;font-size:14.5px;color:var(--dim)}
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:26px;border-top:1px solid var(--line)}
+.loop div{padding:20px 22px 20px 0;border-bottom:1px solid var(--line)}
+.loop b{display:block;font-family:"Inter Tight";font-weight:600;font-size:22px;margin-bottom:6px}
+.ver{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:22px}
+.ver a,.ver span{display:flex;flex-direction:column;padding:16px 18px;border-radius:14px;border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:44px}
+.ver a:hover{border-color:var(--pur)}
+.ver small{color:var(--dim);font-size:14px}
+.ver span{border-style:dashed;color:var(--dim)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 40px;margin-top:22px}
+.cols h3{font-size:22px;font-weight:300;padding-bottom:6px;border-bottom:2px solid}
+.res{list-style:none;padding:0;margin:0}
+.res li{padding:12px 0;border-bottom:1px solid var(--line)}
+.res a{font-weight:600;text-decoration:none}
+.res a:hover{text-decoration:underline}
+.res span{display:block;color:var(--mut);font-size:15px}
+.join{background:#2a1838;border-block:1px solid #5b3f7a}
+.jg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:760px){.jg{grid-template-columns:minmax(0,1fr)}}
+.jbox{display:grid;gap:12px}
+.btn.big{min-height:56px;font-size:18px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--mut);font-size:15px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <b>Alejandro</b>
+  <a href="#coverage">Coverage</a><a href="#path">Path</a><a href="#labs">Labs</a><a href="#learn">Learn with me</a>
+  <a class="cta" href="#join">Join me on Cyberr</a>
+</div></nav>
+
+<header class="band"><div class="wrap hero" id="coverage">
+  <div>
+    <div class="role"><i></i>Training for purple team</div>
+    <h1>I break it, then I learn to catch it</h1>
+    <p class="lede">Every lab here comes in a pair: the <span class="r">attack</span> I ran, the <span class="b">detection</span> that catches it, and the fix that stops it. The board shows which attacker techniques I can do and defend against, and each lab links to the write-up that proves it.</p>
+    <div class="btns"><a class="btn" href="#labs">See the proof</a><a class="btn o" href="#learn">Learn with me</a></div>
+  </div>
+  <div class="board" aria-label="MITRE ATT&amp;CK coverage board">
+    <header><b>MITRE ATT&amp;CK coverage</b>
+      <div class="key"><span><i style="background:var(--red)"></i>Can attack</span><span><i style="background:var(--blue)"></i>Can detect</span><span><i style="background:var(--pur)"></i>Both</span></div>
+    </header>
+    <div class="cells" id="cells"></div>
+    <div class="score" id="score"></div>
+  </div>
+</div></header>
+
+<section class="band alt" id="path"><div class="wrap">
+  <h2>Two tracks, grown side by side</h2>
+  <p class="lede">The bars only move when there's a lab behind them. Each count is finished, written-up labs out of the target for that stage.</p>
+  <div class="shared" id="shared"></div>
+  <div class="tracks">
+    <div><h3 class="r">Red: offense</h3><div id="redT"></div></div>
+    <div><h3 class="b">Blue: defense</h3><div id="blueT"></div></div>
+  </div>
+  <p class="note">Updated automatically from the lab write-ups in the GitHub repo.</p>
+</div></section>
+
+<section class="band" id="labs"><div class="wrap">
+  <h2>Purple lab write-ups</h2>
+  <p class="lede">Each one is a full loop on a single ATT&amp;CK technique, with a link anyone can use to check it.</p>
+  <div class="grid" id="labsGrid"></div>
+  
+</div></section>
+
+<section class="band alt" id="verify"><div class="wrap">
+  <h2>The purple loop behind every lab</h2>
+  <div class="loop">
+    <div><b class="r">Attack</b><p>Run the technique in my home lab with Atomic Red Team or by hand, and record exactly what I did.</p></div>
+    <div><b class="b">Detect</b><p>Find the trace in the logs, then write a Sigma or Wazuh rule that fires on it.</p></div>
+    <div><b class="p">Harden</b><p>Apply the fix, rerun the attack, and confirm that it fails or gets caught.</p></div>
+    <div><b>Share</b><p>Publish the write-up and rule on GitHub, post it to Cyberr, and light up the board.</p></div>
+  </div>
+  <h3 style="margin-top:36px">Verify me</h3>
+  <div class="ver" id="ver"></div>
+</div></section>
+
+<section class="band" id="learn"><div class="wrap">
+  <h2>Learn with me: free places to start</h2>
+  <p class="lede">What I'm using for each side, roughly in beginner-first order.</p>
+  <div class="cols" id="res"></div>
+</div></section>
+
+<section class="band join" id="join"><div class="wrap jg">
+  <div>
+    <h2>Learn alongside me on Cyberr</h2>
+    <p class="lede">Cyberr is the cybersecurity professional network where I post every write-up, follow mentors and find jobs. Joining is free. Sign up through my link and we'll be connected from day one, so you can follow the path with me.</p>
+    <p class="note">Disclosure: I'm a Cyberr ambassador, so I may earn a reward when you sign up through my link. It costs you nothing.</p>
+  </div>
+  <div class="jbox">
+    <a class="btn big ref" href="https://cyberr.ai/join/CYBERR-3323-D3DA">Join Cyberr free</a>
+    <a class="btn o" href="https://cyberr.ai/u/alejandro">See my profile first</a>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Alejandro's cyber lab, a purple team notebook built in public</span>
+  <span id="foot"><a href="https://www.linkedin.com/in/alejandro-nunez-63391a217/">LinkedIn</a> · <a class="ref" href="https://cyberr.ai/join/CYBERR-3323-D3DA">Join Cyberr free</a> · <a href="https://cyberr.ai/u/alejandro">Cyberr</a></span>
+</div></footer>
+
+<script>
+{
+const res=[
+ {side:"Red",c:"var(--red)",items:[
+  ["TryHackMe","https://tryhackme.com","Guided rooms in the browser, the gentlest start for both sides."],
+  ["OverTheWire: Bandit","https://overthewire.org/wargames/bandit/","Learn Linux by solving levels over SSH."],
+  ["PortSwigger Web Security Academy","https://portswigger.net/web-security","The best free deep dive into web vulnerabilities."],
+  ["Hack The Box Academy","https://academy.hackthebox.com","Structured offensive modules, including Active Directory."]]},
+ {side:"Blue",c:"var(--blue)",items:[
+  ["Professor Messer Security+","https://www.professormesser.com","Free video course covering the Security+ exam."],
+  ["LetsDefend","https://letsdefend.io","A simulated SOC with real alerts to triage."],
+  ["CyberDefenders","https://cyberdefenders.org","Investigate real incidents from logs and packet captures."],
+  ["Sigma rules","https://github.com/SigmaHQ/sigma","The open format for writing detections that work in any SIEM."]]},
+ {side:"Purple",c:"var(--pur)",items:[
+  ["MITRE ATT&CK","https://attack.mitre.org","The shared map of attacker techniques that both sides speak."],
+  ["Atomic Red Team","https://github.com/redcanaryco/atomic-red-team","Small, safe tests of each technique to fire at your own detections."],
+  ["MITRE Caldera","https://caldera.mitre.org","Automated adversary emulation for a home lab."]]}
+];
+const REPO="https://github.com/Agavion/purple-team-lab/tree/main/labs/";
+const $=i=>document.getElementById(i);
+const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const safe=u=>/^https:\/\//.test(u||'')?esc(u):'';
+const pct=s=>s.target?Math.min(100,Math.round(100*s.done/s.target)):0;
+const row=(s,c)=>`<div class="row"><div><b>${esc(s.name)}</b><small>${esc(s.about)}</small></div><span>${s.done}/${s.target}</span><div class="bar"><i style="width:${pct(s)}%;background:${c}"></i></div></div>`;
+$("res").innerHTML=res.map(g=>`<div><h3 style="border-color:${g.c};color:${g.c}">${g.side}</h3><ul class="res">${g.items.map(([n,u,d])=>`<li><a href="${u}">${esc(n)}</a><span>${esc(d)}</span></li>`).join('')}</ul></div>`).join('');
+function render(p){
+ const T=p.tactics;
+ $("cells").innerHTML=T.map(t=>{const k=t.red&&t.blue?'both':t.red?'red':t.blue?'blue':'';const lab=k=='both'?'Attack and detect':k=='red'?'Attack only':k=='blue'?'Detect only':'Not yet';return`<div class="cell ${k}"><b>${esc(t.name)}</b><div><small>${lab}</small><div class="d"><i></i><i></i></div></div></div>`}).join('');
+ const nr=T.filter(t=>t.red).length,nb=T.filter(t=>t.blue).length,np=T.filter(t=>t.red&&t.blue).length;
+ $("score").innerHTML=`<div><b class="r">${nr}</b><span>tactics I can attack</span></div><div><b class="b">${nb}</b><span>tactics I can detect</span></div><div><b class="p">${np}</b><span>fully purple</span></div>`;
+ const sh=p.stages.shared[0];
+ $("shared").innerHTML=`<b>${esc(sh.name)}</b><span style="color:var(--mut)">${esc(sh.about)}</span><span style="margin-left:auto;font-family:'Inter Tight';font-size:20px">${sh.done}/${sh.target}</span><div class="bar" style="flex-basis:100%"><i style="width:${pct(sh)}%;background:var(--pur)"></i></div>`;
+ $("redT").innerHTML=p.stages.red.map(s=>row(s,'var(--red)')).join('');
+ $("blueT").innerHTML=p.stages.blue.map(s=>row(s,'var(--blue)')).join('');
+ const step=(on,cls,label)=>`<div class="step ${cls}" style="${on?'':'opacity:.45'}"><dt>${label}</dt><dd>${on?'Done and written up':'Not yet'}</dd></div>`;
+ $("labsGrid").innerHTML=p.labs.length?p.labs.map(l=>`<article class="card"><div class="top"><span>ATT&amp;CK ${esc(l.technique)}</span><span>${esc(l.date)}</span></div><h3>${esc(l.title)}</h3><dl>${step(l.attacked,'a','Attack')}${step(l.detected,'d','Detect')}${step(l.hardened,'h','Harden')}</dl><div class="v"><a href="${REPO+encodeURIComponent(l.folder)}">Read the write-up</a>${safe(l.verify)?` · <a href="${safe(l.verify)}">Verify</a>`:''}</div></article>`).join(''):`<article class="card"><h3>First lab coming soon</h3><p style="color:var(--mut);margin:0">The board above fills in on its own as each write-up lands in the <a href="https://github.com/Agavion/purple-team-lab">lab repo</a>.</p></article>`;
+ $("ver").innerHTML=p.profile.links.map(v=>safe(v.url)?`<a href="${safe(v.url)}"><b>${esc(v.name)}</b><small>${esc(v.about)}</small></a>`:`<span><b>${esc(v.name)}</b><small>${esc(v.about)}, link coming</small></span>`).join('');
+ const ref=safe(p.profile.cyberr_referral);if(ref)document.querySelectorAll('a.ref').forEach(a=>a.href=ref);
+}
+fetch('progress.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{$("labsGrid").innerHTML='<p>Progress data could not load.</p>'});
+}
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alejandro's cyber lab</title>
-<meta name="claude:search" content="A purple team portfolio and learn-in-public website. Every lab pairs an attack with the detection that catches it and the fix that stops it, mapped onto a MITRE ATT&amp;CK coverage board with red, blue and purple cells. It also has red and blue learning tracks, links to verify the author's profiles, a free resource list and a section inviting visitors to join the Cyberr network. Dark plum night theme with red and blue orbs merging into a purple one, like a security researcher's portfolio.">
+<meta name="claude:search" content="A purple team portfolio and learn-in-public website. Every lab pairs an attack with the detection that catches it and the fix that stops it, mapped onto a MITRE ATT&amp;CK coverage board with red, blue and purple cells. It also has an ordered roadmap visitors can tick off in their own browser, red and blue learning tracks, links to verify the author's profiles, a free resource list and a section inviting visitors to join the Cyberr network. Dark plum night theme with red and blue orbs merging into a purple one, like a security researcher's portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -123,6 +123,15 @@ nav .cta{border:1px solid var(--pur);color:var(--pur);padding:8px 14px;border-ra
 .lvg .pr{border-color:#5b3f7a}
 .lv .rs{margin-top:10px;font-size:14.5px;color:var(--dim)}
 .lv .rs a{margin-right:10px}
+.mine{margin-top:22px;padding:16px 18px;border-radius:14px;background:#2a1838;border:1px solid #5b3f7a;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.mine b{font-family:"Inter Tight";font-weight:300;font-size:30px;color:var(--pur);line-height:1}
+.mine .bar{flex:1 1 200px}
+.mine button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--dim);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.mine button:focus-visible{outline:2px solid var(--pur);outline-offset:3px}
+.ck{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:15px;color:var(--mut)}
+.ck span{color:var(--dim)}
+.ck label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:#c39bff}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--mut);font-size:15px}
 </style>
@@ -168,7 +177,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <section class="band" id="roadmap"><div class="wrap">
   <h2>The roadmap, in order</h2>
-  <p class="lede">Each level builds on the one before it, and red and blue move together, so every attack you learn comes with the skill to catch it. A level unlocks when the one before it has its write-ups done.</p>
+  <p class="lede">Each level builds on the one before it, and red and blue move together, so every attack you learn comes with the skill to catch it. The markers show where I am: a level unlocks for me when the one before it has its write-ups done.</p>
+  <div class="mine" id="mine"><div><b id="mineN">0</b> <span style="color:var(--mut)">of the steps done on your own path</span></div><div class="bar"><i id="mineBar" style="width:0;background:var(--pur)"></i></div><button type="button" id="mineReset">Clear my ticks</button></div>
+  <p class="note">Following along? Tick each step as you finish it. Your ticks stay in this browser only. To share your progress, post your write-ups on <a class="ref" href="https://cyberr.ai/join/CYBERR-3323-D3DA">Cyberr</a> and tag them with the level.</p>
   <ol class="levels" id="levels"></ol>
 </div></section>
 
@@ -259,13 +270,28 @@ const roadmap=[
  {n:"Active Directory, attack and defense",st:["ad-attacks"],learn:"How real company networks run on Active Directory, and why attackers aim for it.",red:"BloodHound, Kerberoasting and pass-the-hash in your own lab domain.",blue:"Detect them: event 4769 with RC4 tickets, unusual logons (4624), new admin group members.",prove:"The Kerberoasting purple lab: attack, detection and the gMSA fix.",res:[["HTB Academy AD modules","https://academy.hackthebox.com"],["MITRE ATT&CK","https://attack.mitre.org"]]},
  {n:"Incident response and full emulation",st:["incident-response"],learn:"Running a whole attack chain end to end, then investigating it like a real incident.",red:"Emulate an attacker group's playbook with Caldera.",blue:"Triage it, build a timeline and write the incident report.",prove:"An incident report a SOC lead would accept, for an attack you ran yourself.",res:[["MITRE Caldera","https://caldera.mitre.org"],["CyberDefenders","https://cyberdefenders.org"],["LetsDefend","https://letsdefend.io"]]}
 ];
+const CK=[["learn","Learned it"],["red","Red done"],["blue","Blue done"],["prove","Proved it"]];
+const KEY="ptl-my-progress-v1";
+let ticks={};try{ticks=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const saveTicks=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+$("levels").addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;if(e.target.checked)ticks[k]=1;else delete ticks[k];saveTicks();mine()});
+$("mineReset").addEventListener('click',()=>{ticks={};saveTicks();mine()});
 function levels(p){
  const all=[...p.stages.shared,...p.stages.red,...p.stages.blue],by=Object.fromEntries(all.map(s=>[s.id,s]));
  let cur=-1;
  const done=roadmap.map(l=>l.st.every(id=>by[id]&&by[id].done>=by[id].target));
  cur=done.indexOf(false);
  $("levels").innerHTML=roadmap.map((l,i)=>{const k=done[i]?'done':i==cur?'now':'later';const cnt=l.st.map(id=>by[id]?`${by[id].done}/${by[id].target}`:'').join(' and ');const st=k=='done'?'Complete':k=='now'?`You are here: ${cnt} write-ups`:`Unlocks after level ${i}`;
-  return`<li class="lv ${k}"><span class="dot">${k=='done'?'✓':i+1}</span><h3>${esc(l.n)}</h3><div class="st">${st}</div><div class="lvg"><div><b>Learn</b>${esc(l.learn)}</div><div><b class="r">Red</b>${esc(l.red)}</div><div><b class="b">Blue</b>${esc(l.blue)}</div><div class="pr"><b class="p">Prove it</b>${esc(l.prove)}</div></div><div class="rs">Start with: ${l.res.map(([n,u])=>L(n,u)).join('')}</div></li>`}).join('');
+  return`<li class="lv ${k}"><span class="dot">${k=='done'?'✓':i+1}</span><h3>${esc(l.n)}</h3><div class="st">${st}</div><div class="lvg"><div><b>Learn</b>${esc(l.learn)}</div><div><b class="r">Red</b>${esc(l.red)}</div><div><b class="b">Blue</b>${esc(l.blue)}</div><div class="pr"><b class="p">Prove it</b>${esc(l.prove)}</div></div><div class="rs">Start with: ${l.res.map(([n,u])=>L(n,u)).join('')}</div><div class="ck"><span>My progress:</span>${CK.map(([k,t])=>`<label><input type="checkbox" id="ck-${i}-${k}" data-k="${i}-${k}">${t}</label>`).join('')}</div></li>`}).join('');
+ mine();
+}
+function mine(){
+ const box=[...document.querySelectorAll('.ck input')];
+ box.forEach(b=>b.checked=!!ticks[b.dataset.k]);
+ const n=box.filter(b=>b.checked).length;
+ $("mineN").textContent=n;
+ $("mineN").nextElementSibling.textContent=` of ${box.length} steps done on your own path`;
+ $("mineBar").style.width=(box.length?100*n/box.length:0)+'%';
 }
 function render(p){
  levels(p);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alejandro's cyber lab</title>
-<meta name="claude:search" content="A purple team portfolio and learn-in-public website. Every lab pairs an attack with the detection that catches it and the fix that stops it, mapped onto a MITRE ATT&amp;CK coverage board with red, blue and purple cells. It also has red and blue learning tracks, links to verify the author's profiles, a free resource list and a section inviting visitors to join the Cyberr network. Dark plum night theme, like a security researcher's portfolio.">
+<meta name="claude:search" content="A purple team portfolio and learn-in-public website. Every lab pairs an attack with the detection that catches it and the fix that stops it, mapped onto a MITRE ATT&amp;CK coverage board with red, blue and purple cells. It also has red and blue learning tracks, links to verify the author's profiles, a free resource list and a section inviting visitors to join the Cyberr network. Dark plum night theme with red and blue orbs merging into a purple one, like a security researcher's portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -100,6 +100,29 @@ nav .cta{border:1px solid var(--pur);color:var(--pur);padding:8px 14px;border-ra
 @media(max-width:760px){.jg{grid-template-columns:minmax(0,1fr)}}
 .jbox{display:grid;gap:12px}
 .btn.big{min-height:56px;font-size:18px}
+.orbs{width:100%;max-width:520px;height:auto;display:block;margin:0 0 18px}
+.orbs text{font:600 14px Inter,sans-serif}
+@keyframes inR{0%,100%{transform:translateX(0)}50%{transform:translateX(16px)}}
+@keyframes inB{0%,100%{transform:translateX(0)}50%{transform:translateX(-16px)}}
+.orR{animation:inR 4s ease-in-out infinite}.orB{animation:inB 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.orR,.orB{animation:none}}
+.levels{list-style:none;padding:0;margin:28px 0 0;counter-reset:lv}
+.lv{position:relative;padding:0 0 28px 64px}
+.lv::before{content:"";position:absolute;left:21px;top:46px;bottom:0;width:2px;background:var(--line)}
+.lv:last-child::before{display:none}
+.lv .dot{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 18px "Inter Tight",sans-serif;background:#2a1a31;color:var(--dim);border:2px solid var(--line)}
+.lv.done .dot{background:var(--pur);color:#1a0f1f;border-color:var(--pur)}
+.lv.now .dot{border-color:var(--pur);color:var(--pur);box-shadow:0 0 0 6px rgba(195,155,255,.15)}
+.lv.later{opacity:.72}
+.lv h3{font-size:24px;font-weight:300;margin:6px 0 4px}
+.lv .st{font-size:14px;color:var(--dim);margin-bottom:10px}
+.lv.now .st{color:var(--pur)}
+.lvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.lvg div{background:#1f1224;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--mut)}
+.lvg b{display:block;font-size:13.5px;margin-bottom:2px}
+.lvg .pr{border-color:#5b3f7a}
+.lv .rs{margin-top:10px;font-size:14.5px;color:var(--dim)}
+.lv .rs a{margin-right:10px}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--mut);font-size:15px}
 </style>
@@ -107,13 +130,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <body>
 <nav><div class="wrap">
   <b>Alejandro</b>
-  <a href="#coverage">Coverage</a><a href="#path">Path</a><a href="#labs">Labs</a><a href="#learn">Learn with me</a>
+  <a href="#coverage">Coverage</a><a href="#roadmap">Roadmap</a><a href="#path">Progress</a><a href="#labs">Labs</a><a href="#learn">Learn with me</a>
   <a class="cta" href="#join">Join me on Cyberr</a>
 </div></nav>
 
 <header class="band"><div class="wrap hero" id="coverage">
   <div>
-    <div class="role"><i></i>Training for purple team</div>
+    <svg class="orbs" viewBox="0 0 520 150" role="img" aria-label="A red orb and a blue orb drawing together into one larger purple orb">
+  <defs>
+    <radialGradient id="oR" cx="38%" cy="35%" r="65%"><stop offset="0" stop-color="#ffd3da"/><stop offset=".35" stop-color="#ff6b81"/><stop offset="1" stop-color="#7a1530"/></radialGradient>
+    <radialGradient id="oB" cx="38%" cy="35%" r="65%"><stop offset="0" stop-color="#dbe9ff"/><stop offset=".35" stop-color="#6aa8ff"/><stop offset="1" stop-color="#15306e"/></radialGradient>
+    <radialGradient id="oP" cx="40%" cy="36%" r="66%"><stop offset="0" stop-color="#f3e8ff"/><stop offset=".3" stop-color="#c39bff"/><stop offset=".75" stop-color="#6b3fb0"/><stop offset="1" stop-color="#2c1450"/></radialGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#c39bff" stop-opacity=".55"/><stop offset="1" stop-color="#c39bff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path d="M70 75 C150 30 190 30 260 75" fill="none" stroke="#ff6b81" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 7"/>
+  <path d="M450 75 C370 120 330 120 260 75" fill="none" stroke="#6aa8ff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 7"/>
+  <circle cx="260" cy="75" r="74" fill="url(#glow)"/>
+  <g class="orR"><ellipse cx="70" cy="128" rx="26" ry="5" fill="#0a050c" opacity=".6"/><circle cx="70" cy="75" r="30" fill="url(#oR)"/><text x="70" y="146" text-anchor="middle" fill="#ff6b81">Red</text></g>
+  <g class="orB"><ellipse cx="450" cy="128" rx="26" ry="5" fill="#0a050c" opacity=".6"/><circle cx="450" cy="75" r="30" fill="url(#oB)"/><text x="450" y="146" text-anchor="middle" fill="#6aa8ff">Blue</text></g>
+  <circle cx="260" cy="75" r="44" fill="url(#oP)"/>
+  <circle cx="246" cy="60" r="12" fill="#fff" opacity=".18"/>
+  <text x="260" y="146" text-anchor="middle" fill="#c39bff">Purple</text>
+</svg>
+<div class="role"><i></i>Red plus blue makes purple. Training for purple team.</div>
     <h1>I break it, then I learn to catch it</h1>
     <p class="lede">Every lab here comes in a pair: the <span class="r">attack</span> I ran, the <span class="b">detection</span> that catches it, and the fix that stops it. The board shows which attacker techniques I can do and defend against, and each lab links to the write-up that proves it.</p>
     <div class="btns"><a class="btn" href="#labs">See the proof</a><a class="btn o" href="#learn">Learn with me</a></div>
@@ -127,8 +166,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
 </div></header>
 
+<section class="band" id="roadmap"><div class="wrap">
+  <h2>The roadmap, in order</h2>
+  <p class="lede">Each level builds on the one before it, and red and blue move together, so every attack you learn comes with the skill to catch it. A level unlocks when the one before it has its write-ups done.</p>
+  <ol class="levels" id="levels"></ol>
+</div></section>
+
 <section class="band alt" id="path"><div class="wrap">
-  <h2>Two tracks, grown side by side</h2>
+  <h2>Progress on both tracks</h2>
   <p class="lede">The bars only move when there's a lab behind them. Each count is finished, written-up labs out of the target for that stage.</p>
   <div class="shared" id="shared"></div>
   <div class="tracks">
@@ -205,7 +250,25 @@ const safe=u=>/^https:\/\//.test(u||'')?esc(u):'';
 const pct=s=>s.target?Math.min(100,Math.round(100*s.done/s.target)):0;
 const row=(s,c)=>`<div class="row"><div><b>${esc(s.name)}</b><small>${esc(s.about)}</small></div><span>${s.done}/${s.target}</span><div class="bar"><i style="width:${pct(s)}%;background:${c}"></i></div></div>`;
 $("res").innerHTML=res.map(g=>`<div><h3 style="border-color:${g.c};color:${g.c}">${g.side}</h3><ul class="res">${g.items.map(([n,u,d])=>`<li><a href="${u}">${esc(n)}</a><span>${esc(d)}</span></li>`).join('')}</ul></div>`).join('');
+const L=(n,u)=>`<a href="${u}">${esc(n)}</a>`;
+const roadmap=[
+ {n:"Foundations",st:["fundamentals"],learn:"How networks talk (TCP/IP, DNS, HTTP, subnets), the Linux command line, Windows and Active Directory basics, a little Python and Bash.",red:"Read traffic and find your way around any machine you land on.",blue:"Know what normal looks like, so you can spot what isn't.",prove:"Build your home lab (Kali, Ubuntu, Windows in VirtualBox) and capture your own traffic in Wireshark.",res:[["TryHackMe Pre Security","https://tryhackme.com/path/outline/presecurity"],["OverTheWire Bandit","https://overthewire.org/wargames/bandit/"]]},
+ {n:"Security basics and logs",st:["logs-siem"],learn:"Core security concepts at Security+ level, then where evidence lives: Windows event logs, Sysmon and a SIEM.",red:"Understand which of your actions leave traces.",blue:"Collect logs from every lab machine into Wazuh or Splunk.",prove:"Install Sysmon and Wazuh, fail a login on purpose, and find it in the SIEM.",res:[["Professor Messer Security+","https://www.professormesser.com"],["TryHackMe SOC Level 1","https://tryhackme.com/path/outline/soclevel1"]]},
+ {n:"Recon and web attacks",st:["recon-web"],learn:"Scanning, enumeration and the OWASP Top 10.",red:"Nmap scans, then SQL injection and XSS against a practice app with Burp Suite.",blue:"Catch the scan and the injection in web server and IDS (Suricata) logs.",prove:"SQL injection on DVWA, plus the Suricata alert that caught it.",res:[["PortSwigger Academy","https://portswigger.net/web-security"],["TryHackMe Jr Penetration Tester","https://tryhackme.com/path/outline/jrpenetrationtester"]]},
+ {n:"Exploitation and detection rules",st:["exploit-privesc","detection-eng"],learn:"Getting a foothold and escalating privileges, and writing your own detections.",red:"Linux and Windows privilege escalation: sudo misconfigurations, weak services, stored credentials.",blue:"Write Sigma rules and test them by firing Atomic Red Team at your lab.",prove:"A privilege escalation and the Sigma rule that fires on it, both in the repo.",res:[["HTB Academy","https://academy.hackthebox.com"],["Atomic Red Team","https://github.com/redcanaryco/atomic-red-team"],["Sigma","https://github.com/SigmaHQ/sigma"]]},
+ {n:"Active Directory, attack and defense",st:["ad-attacks"],learn:"How real company networks run on Active Directory, and why attackers aim for it.",red:"BloodHound, Kerberoasting and pass-the-hash in your own lab domain.",blue:"Detect them: event 4769 with RC4 tickets, unusual logons (4624), new admin group members.",prove:"The Kerberoasting purple lab: attack, detection and the gMSA fix.",res:[["HTB Academy AD modules","https://academy.hackthebox.com"],["MITRE ATT&CK","https://attack.mitre.org"]]},
+ {n:"Incident response and full emulation",st:["incident-response"],learn:"Running a whole attack chain end to end, then investigating it like a real incident.",red:"Emulate an attacker group's playbook with Caldera.",blue:"Triage it, build a timeline and write the incident report.",prove:"An incident report a SOC lead would accept, for an attack you ran yourself.",res:[["MITRE Caldera","https://caldera.mitre.org"],["CyberDefenders","https://cyberdefenders.org"],["LetsDefend","https://letsdefend.io"]]}
+];
+function levels(p){
+ const all=[...p.stages.shared,...p.stages.red,...p.stages.blue],by=Object.fromEntries(all.map(s=>[s.id,s]));
+ let cur=-1;
+ const done=roadmap.map(l=>l.st.every(id=>by[id]&&by[id].done>=by[id].target));
+ cur=done.indexOf(false);
+ $("levels").innerHTML=roadmap.map((l,i)=>{const k=done[i]?'done':i==cur?'now':'later';const cnt=l.st.map(id=>by[id]?`${by[id].done}/${by[id].target}`:'').join(' and ');const st=k=='done'?'Complete':k=='now'?`You are here: ${cnt} write-ups`:`Unlocks after level ${i}`;
+  return`<li class="lv ${k}"><span class="dot">${k=='done'?'✓':i+1}</span><h3>${esc(l.n)}</h3><div class="st">${st}</div><div class="lvg"><div><b>Learn</b>${esc(l.learn)}</div><div><b class="r">Red</b>${esc(l.red)}</div><div><b class="b">Blue</b>${esc(l.blue)}</div><div class="pr"><b class="p">Prove it</b>${esc(l.prove)}</div></div><div class="rs">Start with: ${l.res.map(([n,u])=>L(n,u)).join('')}</div></li>`}).join('');
+}
 function render(p){
+ levels(p);
  const T=p.tactics;
  $("cells").innerHTML=T.map(t=>{const k=t.red&&t.blue?'both':t.red?'red':t.blue?'blue':'';const lab=k=='both'?'Attack and detect':k=='red'?'Attack only':k=='blue'?'Detect only':'Not yet';return`<div class="cell ${k}"><b>${esc(t.name)}</b><div><small>${lab}</small><div class="d"><i></i><i></i></div></div></div>`}).join('');
  const nr=T.filter(t=>t.red).length,nb=T.filter(t=>t.blue).length,np=T.filter(t=>t.red&&t.blue).length;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alejandro's cyber lab</title>
-<meta name="claude:search" content="A purple team portfolio and learn-in-public website. Every lab pairs an attack with the detection that catches it and the fix that stops it, mapped onto a MITRE ATT&amp;CK coverage board with red, blue and purple cells. It also has a simple step-by-step roadmap that shows each visitor their next step and saves their ticks in their own browser, red and blue learning tracks, links to verify the author's profiles, a free resource list and a section inviting visitors to join the Cyberr network. Dark plum night theme with crackling red and blue energy orbs merging into a purple one, like a security researcher's portfolio.">
+<meta name="claude:search" content="A purple team portfolio and learn-in-public website. Every lab pairs an attack with the detection that catches it and the fix that stops it, mapped onto a MITRE ATT&amp;CK coverage board with red, blue and purple cells. It also has a simple step-by-step roadmap that explains every step in plain words and shows each visitor their next step and saves their ticks in their own browser, red and blue learning tracks, links to verify the author's profiles, a free resource list and a section inviting visitors to join the Cyberr network. Dark plum night theme with crackling red and blue energy orbs merging into a purple one, like a security researcher's portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -140,10 +140,22 @@ nav .cta{border:1px solid var(--pur);color:var(--pur);padding:8px 14px;border-ra
 .steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .steps input{width:22px;height:22px;margin:2px 0 0;accent-color:#c39bff;cursor:pointer}
 .steps label{cursor:pointer}
-.steps label b{display:block;font-weight:600}
-.steps label span{color:var(--mut);font-size:15px}
+.steps label b{display:block;font-weight:600;font-size:17px}
 .steps li.ok label b{color:var(--dim);text-decoration:line-through}
 .steps a{font-size:15px}
+.tg{display:inline-block;font-size:13px;font-weight:600;color:var(--pur);border:1px solid #6a4c95;border-radius:99px;padding:1px 10px;margin:0 0 6px}
+.next small .tg{margin:0 0 0 4px}
+.next .dn{margin-top:10px;color:var(--ink);font-size:15.5px}
+.lu{margin:0;padding:0 18px 10px 76px;color:var(--ink);font-size:15.5px}
+@media(max-width:600px){.lu{padding-left:18px}}
+.steps label{display:block}
+.steps dl{margin:8px 0 6px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;font-size:15px}
+@media(max-width:600px){.steps dl{grid-template-columns:minmax(0,1fr);gap:2px}.steps dd{margin-bottom:8px}}
+.steps dt{color:var(--dim)}
+.steps dd{margin:0;color:var(--mut)}
+.steps dd ol{margin:0;padding-left:1.2em}
+.steps dd ol li{display:list-item;border:0;padding:0 0 3px;grid-template-columns:none}
+.steps li.ok dl{display:none}
 .lvl .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:0 18px 16px 76px;color:var(--dim);font-size:14px;align-items:center}
 @media(max-width:600px){.lvl .foot{padding-left:18px}}
 footer{border-top:1px solid var(--line)}
@@ -198,7 +210,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <section class="band" id="roadmap"><div class="wrap">
   <h2>The roadmap: one step at a time</h2>
-  <p class="lede">Six levels, four small steps each. Do the next step, tick it, and the next one appears. That's all there is to it.</p>
+  <p class="lede">Six levels, four steps each. Every step tells you what it is, exactly what to do, and how you know you're done. Do the step, press "I did it", and the next one appears.</p>
   <div class="next" id="next" aria-live="polite"></div>
   <ul class="howto">
     <li><b>Learn</b> something</li><li><b>Attack</b> it in your lab</li><li><b>Catch</b> the attack in your logs</li><li><b>Write it up</b> and share it</li>
@@ -285,39 +297,39 @@ const safe=u=>/^https:\/\//.test(u||'')?esc(u):'';
 const pct=s=>s.target?Math.min(100,Math.round(100*s.done/s.target)):0;
 const row=(s,c)=>`<div class="row"><div><b>${esc(s.name)}</b><small>${esc(s.about)}</small></div><span>${s.done}/${s.target}</span><div class="bar"><i style="width:${pct(s)}%;background:${c}"></i></div></div>`;
 $("res").innerHTML=res.map(g=>`<div><h3 style="border-color:${g.c};color:${g.c}">${g.side}</h3><ul class="res">${g.items.map(([n,u,d])=>`<li><a href="${u}">${esc(n)}</a><span>${esc(d)}</span></li>`).join('')}</ul></div>`).join('');
-const W="Write it up: what you did, a screenshot, and what you learned. Copy the lab template in the GitHub repo, then post it on Cyberr.";
 const TPL="https://github.com/Agavion/purple-team-lab/tree/main/labs/_template";
+const WU=(name,extra)=>({l:"Write up",t:`Write it up: ${name}`,what:"A short report of what you did. This is your proof: employers can read it, and others can learn from it.",how:["In your GitHub repo, copy the folder labs/_template and give the copy a new name, like labs/0001-"+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+".","Open the README.md inside it and fill in each section: what you did, screenshots, and what you learned."+(extra?" "+extra:""),"Save it to GitHub (commit).","Post a short summary on Cyberr with a link to it."],done:"It's on GitHub and posted on Cyberr.",u:TPL,ul:"Open the template"});
 const roadmap=[
  {n:"Basics: computers and networks",why:"Everything else sits on this.",steps:[
-  ["Do TryHackMe's free Pre Security path","Learn how networks and the web work, in your browser.","https://tryhackme.com/path/outline/presecurity"],
-  ["Play OverTheWire Bandit, levels 0 to 10","A game that teaches you the Linux command line.","https://overthewire.org/wargames/bandit/"],
-  ["Build your home lab","Install VirtualBox, then a Kali Linux and a Windows virtual machine.","https://www.virtualbox.org"],
-  ["Write up your lab setup",W,TPL]]},
+  {l:"Learn",t:"Do TryHackMe's free Pre Security path",what:"Short, guided lessons in your browser on how computers, networks and websites work. No setup needed.",how:["Make a free TryHackMe account.","Open the Pre Security path and start the first room.","Read each task, answer its questions, and keep going room by room."],done:"TryHackMe shows the path as 100% complete.",u:"https://tryhackme.com/path/outline/presecurity",ul:"Open Pre Security"},
+  {l:"Learn",t:"Play OverTheWire Bandit, levels 0 to 10",what:"A free game where every level is a puzzle solved by typing Linux commands. Most security tools run on Linux.",how:["Open the Bandit page and read the Level 0 instructions.","Connect with SSH from your terminal (Mac: Terminal app; Windows: PowerShell).","Each level gives you the password for the next one. Note every command you used."],done:"You've logged in to level 10.",u:"https://overthewire.org/wargames/bandit/",ul:"Open Bandit"},
+  {l:"Set up",t:"Build your home lab",what:"Your own practice network of virtual computers on your laptop, so you can attack and defend safely and legally.",how:["Install VirtualBox (free).","Download Kali Linux, the attacker machine, and add it to VirtualBox.","Download a free Windows 10 or 11 evaluation copy and add it as the target machine.","Put both on the same internal network in VirtualBox and check that they can ping each other."],done:"Both machines start, and Kali can ping Windows.",u:"https://www.virtualbox.org",ul:"Get VirtualBox"},
+  WU("home lab","Include a simple drawing of your lab.")]},
  {n:"Security basics, and seeing attacks in logs",why:"Before you attack anything, learn where attacks leave footprints.",steps:[
-  ["Watch Professor Messer's free Security+ videos","Start with the first two sections: threats and security basics.","https://www.professormesser.com"],
-  ["Install Sysmon on your Windows machine","A free Microsoft tool that records what happens on the computer.","https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"],
-  ["Install Wazuh and send your logs to it","Wazuh collects logs from all your lab machines in one place.","https://documentation.wazuh.com/current/quickstart.html"],
-  ["Catch your first 'attack'","Type the wrong password five times, find those failed logins in Wazuh, and write it up.",TPL]]},
- {n:"Attack and defend a website",why:"Your first full purple loop: break in, then catch yourself.",steps:[
-  ["Do PortSwigger's SQL injection labs","Free, guided labs on the most famous web attack.","https://portswigger.net/web-security/sql-injection"],
-  ["Hack a practice site in your lab","Install DVWA, a deliberately weak website, and pull off a SQL injection.","https://github.com/digininja/DVWA"],
-  ["Catch it with an alarm","Install Suricata, run the attack again, and find the alert it raises.","https://suricata.io"],
-  ["Write up the attack, the alarm and the fix",W,TPL]]},
+  {l:"Learn",t:"Watch Professor Messer's free Security+ videos",what:"A free video course on core security ideas. It's also the main prep for Security+, the certification most job posts ask for.",how:["Open the Security+ course on Professor Messer's site.","Watch the first two sections: threats, and general security concepts.","Write one line of notes per video."],done:"You've watched both sections.",u:"https://www.professormesser.com",ul:"Open Professor Messer"},
+  {l:"Set up",t:"Install Sysmon on your Windows machine",what:"A free Microsoft tool that records what happens on a computer: programs starting, network connections and more. Defenders read these records to spot attacks.",how:["In your Windows lab machine, download Sysmon from Microsoft.","Install it with a ready-made config file (search 'SwiftOnSecurity sysmon config').","Open Event Viewer, then Applications and Services, then Microsoft, Windows, Sysmon, to see its records."],done:"You can see Sysmon events in Event Viewer.",u:"https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",ul:"Get Sysmon"},
+  {l:"Set up",t:"Install Wazuh and send your logs to it",what:"Wazuh is a free SIEM: one dashboard that collects the logs from all your machines. Security analysts work in one of these all day.",how:["Follow Wazuh's quickstart to install it on a new Ubuntu virtual machine.","Install the Wazuh agent on your Windows machine.","Open the Wazuh dashboard and check that your Windows machine appears."],done:"Your Windows machine shows up in Wazuh with events coming in.",u:"https://documentation.wazuh.com/current/quickstart.html",ul:"Open the quickstart"},
+  {l:"Catch",t:"Catch your first 'attack'",what:"Your first detection. You play the attacker by guessing passwords, then play the defender by finding it.",how:["On Windows, try to log in with the wrong password five times.","In Wazuh, search for failed logins (Windows event ID 4625).","Screenshot the five failures, then write it up using the template."],done:"You found all five failed logins and the write-up is posted.",u:TPL,ul:"Open the template"}]},
+ {n:"Attack and defend a website",why:"Your first full loop: break in, then catch yourself.",steps:[
+  {l:"Learn",t:"Do PortSwigger's SQL injection labs",what:"SQL injection tricks a website into running your commands on its database. These free labs teach it step by step.",how:["Make a free PortSwigger account.","Read the SQL injection lesson.","Solve every lab marked Apprentice."],done:"All the Apprentice SQL injection labs show as solved.",u:"https://portswigger.net/web-security/sql-injection",ul:"Open the labs"},
+  {l:"Attack",t:"Hack a practice website in your lab",what:"DVWA is a website that's built to be weak on purpose, so you can practise on it legally.",how:["Install DVWA on a Linux virtual machine in your lab (its page has the steps).","Set its security level to Low.","Use SQL injection to list all the users from its database."],done:"You've pulled the user list out of DVWA.",u:"https://github.com/digininja/DVWA",ul:"Get DVWA"},
+  {l:"Catch",t:"Catch the attack with an alarm",what:"Suricata is a free tool that watches network traffic and raises an alarm when it sees an attack.",how:["Install Suricata on the DVWA machine.","Run your SQL injection again.","Find the alert in Suricata's log (fast.log) and send it to Wazuh too."],done:"Suricata raised an alert for your attack.",u:"https://suricata.io",ul:"Get Suricata"},
+  WU("website attack","Include the attack, the alert that caught it, and how a developer would fix it.")]},
  {n:"Go deeper, and write your own alarms",why:"Getting admin rights, and building detections nobody handed you.",steps:[
-  ["Do TryHackMe's Linux privilege escalation room","Learn how a normal user becomes the admin (root).","https://tryhackme.com/room/linprivesc"],
-  ["Become root in your own lab","Set up a weak sudo rule on purpose and use it.","https://tryhackme.com/room/linprivesc"],
-  ["Write a Sigma rule that catches it","Sigma is the common language for detection rules. Test yours with Atomic Red Team.","https://github.com/SigmaHQ/sigma"],
-  ["Write it up, with the rule attached",W,TPL]]},
+  {l:"Learn",t:"Do TryHackMe's Linux privilege escalation room",what:"Privilege escalation means going from a normal user to the all-powerful admin (root). Attackers almost always need it.",how:["Open the Linux PrivEsc room on TryHackMe.","Work through every task.","Write down each trick you learned in one line."],done:"The room shows as complete.",u:"https://tryhackme.com/room/linprivesc",ul:"Open the room"},
+  {l:"Attack",t:"Become root in your own lab",what:"Same idea, but on a machine you set up yourself, so you understand the mistake that made it possible.",how:["On a Linux lab machine, give a normal user a careless sudo rule (for example, letting them run 'find' as root).","Log in as that user and use the rule to become root.","Write down the exact commands."],done:"Running 'whoami' prints root.",u:"https://gtfobins.github.io",ul:"Open GTFOBins"},
+  {l:"Catch",t:"Write a Sigma rule that catches it",what:"Sigma is the common language for detection rules, so you can write a rule once and use it in any SIEM.",how:["Look at Sigma's example rules to see the format.","Write a rule that fires when a user runs 'find' with sudo.","Run the attack again and check that the rule catches it. Atomic Red Team has ready-made test attacks."],done:"Your rule fires on the attack.",u:"https://github.com/SigmaHQ/sigma",ul:"Open Sigma"},
+  WU("privilege escalation","Attach your Sigma rule file to the folder.")]},
  {n:"Company networks (Active Directory)",why:"Most companies run on this, so attackers go straight for it.",steps:[
-  ["Build a small company network","Install a free trial of Windows Server and make it a domain controller.","https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2022"],
-  ["Map it and attack it","Use BloodHound to find a weak spot, then Kerberoast a service account.","https://github.com/SpecterOps/BloodHound"],
-  ["Catch the attack","Find Windows event 4769 in your logs and turn it into a rule.","https://attack.mitre.org/techniques/T1558/003/"],
-  ["Fix it and write it up","Give the account a long password (or a gMSA), attack again, and show that it fails.",TPL]]},
+  {l:"Set up",t:"Build a small company network",what:"Active Directory is how companies manage their users and computers. You'll build a mini version.",how:["Download the free Windows Server evaluation.","Install it in VirtualBox and make it a domain controller.","Join your Windows 10 or 11 machine to the domain, and add a few users."],done:"You can log in to your Windows machine with a domain user.",u:"https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2022",ul:"Get Windows Server"},
+  {l:"Attack",t:"Map it, then attack it",what:"BloodHound draws a map of who can reach what. Kerberoasting steals a service account's password by cracking it offline.",how:["Create a service account with a weak password on purpose.","Run BloodHound from Kali to map the domain.","Kerberoast the service account and crack its password."],done:"You've cracked the service account's password.",u:"https://github.com/SpecterOps/BloodHound",ul:"Get BloodHound"},
+  {l:"Catch",t:"Catch the attack",what:"Kerberoasting leaves a trace in Windows event 4769. Here you turn that trace into an alarm.",how:["Send the domain controller's logs to Wazuh.","Find the 4769 events from your attack (look for the RC4 encryption type, 0x17).","Write a rule that fires on them."],done:"Your rule fires when you rerun the attack.",u:"https://attack.mitre.org/techniques/T1558/003/",ul:"Read about it on ATT&CK"},
+  WU("Kerberoasting","Add the fix too: a 25+ character password or a gMSA, then show that the attack now fails.")]},
  {n:"Run a full attack, then investigate it",why:"The real job: piece together what happened, start to finish.",steps:[
-  ["Run an automated attack with MITRE Caldera","It plays a real attacker's steps against your lab.","https://caldera.mitre.org"],
-  ["Investigate it","Use your logs to build a timeline of what the attacker did.","https://attack.mitre.org"],
-  ["Practise on real incidents","Try a few CyberDefenders or LetsDefend investigations.","https://cyberdefenders.org"],
-  ["Write an incident report","The kind a security team lead would accept. This one goes on your resume.",TPL]]}
+  {l:"Attack",t:"Run an automated attack with MITRE Caldera",what:"Caldera is a free tool that plays a real attacker's steps against your lab, one after another.",how:["Install Caldera on a Linux lab machine.","Put its agent on your Windows machine.","Run one of its ready-made attack plans (adversary profiles)."],done:"The attack plan finishes.",u:"https://caldera.mitre.org",ul:"Get Caldera"},
+  {l:"Catch",t:"Investigate it",what:"Now switch sides: use only your logs to work out what the attacker did and when.",how:["In Wazuh, find every event from the attack.","Put them in order as a timeline: time, what happened, which machine.","Match each step to its ATT&CK technique."],done:"You have a timeline that covers every step Caldera ran.",u:"https://attack.mitre.org",ul:"Open ATT&CK"},
+  {l:"Learn",t:"Practise on real incidents",what:"Investigations built from real attacks, so you practise on evidence you didn't create.",how:["Make a free CyberDefenders or LetsDefend account.","Do three beginner investigations."],done:"Three investigations are complete.",u:"https://cyberdefenders.org",ul:"Open CyberDefenders"},
+  {l:"Write up",t:"Write an incident report",what:"The document a security team writes after an attack. This one goes on your resume.",how:["Write a summary first: what happened, how bad it was, and what to fix.","Then add your timeline and the evidence for each step.","Add it to your repo and share it on Cyberr."],done:"The report is posted. You've finished the roadmap!",u:TPL,ul:"Open the template"}]}
 ];
 const KEY="ptl-my-progress-v2";
 let ticks={};try{ticks=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
@@ -330,11 +342,11 @@ function nextStep(){for(let i=0;i<roadmap.length;i++)for(let j=0;j<roadmap[i].st
 let open=null;
 function levels(){
  const nx=nextStep(),cur=nx?nx[0]:-1,n=Object.keys(ticks).length;
- if(nx){const[i,j]=nx,[t,d,u]=roadmap[i].steps[j];
-  $("next").innerHTML=`<div><small>Your next step · Level ${i+1}, step ${j+1} of 4</small><h3>${esc(t)}</h3><p>${esc(d)}</p></div><div class="go"><a class="btn" href="${u}">Open it</a><button type="button" class="done" data-i="${i}" data-j="${j}">I did it</button></div>`}
+ if(nx){const[i,j]=nx,st=roadmap[i].steps[j];
+  $("next").innerHTML=`<div><small>Your next step · Level ${i+1}, step ${j+1} of 4 · <span class="tg">${esc(st.l)}</span></small><h3>${esc(st.t)}</h3><p>${esc(st.what)}</p><p class="dn"><b>Done when:</b> ${esc(st.done)}</p></div><div class="go"><a class="btn" href="${st.u}">${esc(st.ul)}</a><button type="button" class="done" data-i="${i}" data-j="${j}">I did it</button></div>`}
  else $("next").innerHTML=`<div><small>All ${TOTAL} steps done</small><h3>You finished the roadmap.</h3><p>Time to apply for purple team, SOC and junior pentest jobs, with your write-ups as proof.</p></div>`;
  $("levels").innerHTML=roadmap.map((l,i)=>{const c=l.steps.filter((_,j)=>isDone(i,j)).length,k=lvlDone(i)?'done':i==cur?'now':'',o=open==null?i==cur:open==i;
-  return`<details class="lvl ${k}" data-i="${i}"${o?' open':''}><summary><span class="dot">${k=='done'?'✓':i+1}</span><div><h3>${esc(l.n)}</h3><small>${esc(l.why)}</small></div><span class="cnt">${c}/4</span></summary><ol class="steps">${l.steps.map(([t,d,u],j)=>`<li class="${isDone(i,j)?'ok':''}"><input type="checkbox" id="st-${i}-${j}" data-i="${i}" data-j="${j}"${isDone(i,j)?' checked':''}><label for="st-${i}-${j}"><b>${esc(t)}</b><span>${esc(d)}</span> <a href="${u}">Open</a></label></li>`).join('')}</ol></details>`}).join('');
+  return`<details class="lvl ${k}" data-i="${i}"${o?' open':''}><summary><span class="dot">${k=='done'?'✓':i+1}</span><div><h3>${esc(l.n)}</h3><small>${esc(l.why)}</small></div><span class="cnt">${c}/4</span></summary><p class="lu"><b>To level up:</b> finish all 4 steps below.${i<roadmap.length-1?` That unlocks level ${i+2}, ${esc(roadmap[i+1].n.toLowerCase())}.`:' That completes the roadmap.'}</p><ol class="steps">${l.steps.map((st,j)=>`<li class="${isDone(i,j)?'ok':''}"><input type="checkbox" id="st-${i}-${j}" data-i="${i}" data-j="${j}"${isDone(i,j)?' checked':''}><div><label for="st-${i}-${j}"><span class="tg">${esc(st.l)}</span><b>Step ${j+1}: ${esc(st.t)}</b></label><dl><dt>What it is</dt><dd>${esc(st.what)}</dd><dt>What to do</dt><dd><ol>${st.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol></dd><dt>Done when</dt><dd>${esc(st.done)}</dd></dl><a href="${st.u}">${esc(st.ul)}</a></div></li>`).join('')}</ol></details>`}).join('');
  document.querySelector('#roadmap .note').firstChild.textContent=`${n} of ${TOTAL} steps done. Your ticks are saved in this browser only. Share what you finish on `;
 }
 function tick(i,j,on){const k=`${i}-${j}`;if(on)ticks[k]=1;else delete ticks[k];saveTicks();levels()}

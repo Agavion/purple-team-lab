@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alejandro's cyber lab</title>
-<meta name="claude:search" content="A purple team portfolio and learn-in-public website. Every lab pairs an attack with the detection that catches it and the fix that stops it, mapped onto a MITRE ATT&amp;CK coverage board with red, blue and purple cells. It also has an ordered roadmap visitors can tick off in their own browser, red and blue learning tracks, links to verify the author's profiles, a free resource list and a section inviting visitors to join the Cyberr network. Dark plum night theme with crackling red and blue energy orbs merging into a purple one, like a security researcher's portfolio.">
+<meta name="claude:search" content="A purple team portfolio and learn-in-public website. Every lab pairs an attack with the detection that catches it and the fix that stops it, mapped onto a MITRE ATT&amp;CK coverage board with red, blue and purple cells. It also has a simple step-by-step roadmap that shows each visitor their next step and saves their ticks in their own browser, red and blue learning tracks, links to verify the author's profiles, a free resource list and a section inviting visitors to join the Cyberr network. Dark plum night theme with crackling red and blue energy orbs merging into a purple one, like a security researcher's portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -113,32 +113,39 @@ nav .cta{border:1px solid var(--pur);color:var(--pur);padding:8px 14px;border-ra
 .spk>*{animation:crack 2.2s linear infinite;opacity:0}
 .flow{animation:flow 1.4s linear infinite}
 @media(prefers-reduced-motion:reduce){.orbs *{animation:none!important}.spk>*{opacity:.7}}
-.levels{list-style:none;padding:0;margin:28px 0 0;counter-reset:lv}
-.lv{position:relative;padding:0 0 28px 64px}
-.lv::before{content:"";position:absolute;left:21px;top:46px;bottom:0;width:2px;background:var(--line)}
-.lv:last-child::before{display:none}
-.lv .dot{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 18px "Inter Tight",sans-serif;background:#2a1a31;color:var(--dim);border:2px solid var(--line)}
-.lv.done .dot{background:var(--pur);color:#1a0f1f;border-color:var(--pur)}
-.lv.now .dot{border-color:var(--pur);color:var(--pur);box-shadow:0 0 0 6px rgba(195,155,255,.15)}
-.lv.later{opacity:.72}
-.lv h3{font-size:24px;font-weight:300;margin:6px 0 4px}
-.lv .st{font-size:14px;color:var(--dim);margin-bottom:10px}
-.lv.now .st{color:var(--pur)}
-.lvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
-.lvg div{background:#1f1224;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--mut)}
-.lvg b{display:block;font-size:13.5px;margin-bottom:2px}
-.lvg .pr{border-color:#5b3f7a}
-.lv .rs{margin-top:10px;font-size:14.5px;color:var(--dim)}
-.lv .rs a{margin-right:10px}
-.mine{margin-top:22px;padding:16px 18px;border-radius:14px;background:#2a1838;border:1px solid #5b3f7a;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
-.mine b{font-family:"Inter Tight";font-weight:300;font-size:30px;color:var(--pur);line-height:1}
-.mine .bar{flex:1 1 200px}
-.mine button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--dim);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
-.mine button:focus-visible{outline:2px solid var(--pur);outline-offset:3px}
-.ck{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:15px;color:var(--mut)}
-.ck span{color:var(--dim)}
-.ck label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
-.ck input{width:20px;height:20px;accent-color:#c39bff}
+.next{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;padding:clamp(20px,3vw,32px);border-radius:20px;background:linear-gradient(135deg,#3a2560,#24162a 70%);border:1px solid #6a4c95}
+@media(max-width:700px){.next{grid-template-columns:minmax(0,1fr)}}
+.next small{display:block;color:var(--pur);font-size:15px;margin-bottom:6px}
+.next h3{font-size:clamp(24px,3vw,32px);font-weight:300;margin-bottom:8px}
+.next p{color:var(--mut);margin:0}
+.next .go{display:flex;gap:10px;flex-wrap:wrap}
+.next button,.lvl button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--dim);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.next button.done{font-weight:600}
+.next button:focus-visible,.lvl button:focus-visible,.lvl summary:focus-visible{outline:2px solid var(--pur);outline-offset:3px}
+.howto{display:flex;flex-wrap:wrap;gap:8px 26px;margin:18px 0 0;padding:0;list-style:none;color:var(--mut);font-size:15px}
+.howto b{color:var(--ink)}
+.lvls{margin-top:26px;display:grid;gap:10px}
+.lvl{border:1px solid var(--line);border-radius:16px;background:#1f1224}
+.lvl.now{border-color:#6a4c95}
+.lvl summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;min-height:64px}
+.lvl summary::-webkit-details-marker{display:none}
+.lvl .dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 17px "Inter Tight",sans-serif;background:#2a1a31;color:var(--dim);border:2px solid var(--line)}
+.lvl.done .dot{background:var(--pur);color:#1a0f1f;border-color:var(--pur)}
+.lvl.now .dot{border-color:var(--pur);color:var(--pur)}
+.lvl h3{font-size:20px;font-weight:600}
+.lvl summary small{display:block;color:var(--dim);font-size:14px;font-weight:400}
+.lvl .cnt{font-family:"Inter Tight";font-size:18px;color:var(--mut)}
+.steps{list-style:none;margin:0;padding:0 18px 12px 76px}
+@media(max-width:600px){.steps{padding-left:18px}}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.steps input{width:22px;height:22px;margin:2px 0 0;accent-color:#c39bff;cursor:pointer}
+.steps label{cursor:pointer}
+.steps label b{display:block;font-weight:600}
+.steps label span{color:var(--mut);font-size:15px}
+.steps li.ok label b{color:var(--dim);text-decoration:line-through}
+.steps a{font-size:15px}
+.lvl .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:0 18px 16px 76px;color:var(--dim);font-size:14px;align-items:center}
+@media(max-width:600px){.lvl .foot{padding-left:18px}}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--mut);font-size:15px}
 </style>
@@ -190,11 +197,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </div></header>
 
 <section class="band" id="roadmap"><div class="wrap">
-  <h2>The roadmap, in order</h2>
-  <p class="lede">Each level builds on the one before it, and red and blue move together, so every attack you learn comes with the skill to catch it. The markers show where I am: a level unlocks for me when the one before it has its write-ups done.</p>
-  <div class="mine" id="mine"><div><b id="mineN">0</b> <span style="color:var(--mut)">of the steps done on your own path</span></div><div class="bar"><i id="mineBar" style="width:0;background:var(--pur)"></i></div><button type="button" id="mineReset">Clear my ticks</button></div>
-  <p class="note">Following along? Tick each step as you finish it. Your ticks stay in this browser only. To share your progress, post your write-ups on <a class="ref" href="https://cyberr.ai/join/CYBERR-3323-D3DA">Cyberr</a> and tag them with the level.</p>
-  <ol class="levels" id="levels"></ol>
+  <h2>The roadmap: one step at a time</h2>
+  <p class="lede">Six levels, four small steps each. Do the next step, tick it, and the next one appears. That's all there is to it.</p>
+  <div class="next" id="next" aria-live="polite"></div>
+  <ul class="howto">
+    <li><b>Learn</b> something</li><li><b>Attack</b> it in your lab</li><li><b>Catch</b> the attack in your logs</li><li><b>Write it up</b> and share it</li>
+  </ul>
+  <div class="lvls" id="levels"></div>
+  <p class="note">Your ticks are saved in this browser only. Share what you finish on <a class="ref" href="https://cyberr.ai/join/CYBERR-3323-D3DA">Cyberr</a> so others can follow along.</p>
 </div></section>
 
 <section class="band alt" id="path"><div class="wrap">
@@ -275,40 +285,64 @@ const safe=u=>/^https:\/\//.test(u||'')?esc(u):'';
 const pct=s=>s.target?Math.min(100,Math.round(100*s.done/s.target)):0;
 const row=(s,c)=>`<div class="row"><div><b>${esc(s.name)}</b><small>${esc(s.about)}</small></div><span>${s.done}/${s.target}</span><div class="bar"><i style="width:${pct(s)}%;background:${c}"></i></div></div>`;
 $("res").innerHTML=res.map(g=>`<div><h3 style="border-color:${g.c};color:${g.c}">${g.side}</h3><ul class="res">${g.items.map(([n,u,d])=>`<li><a href="${u}">${esc(n)}</a><span>${esc(d)}</span></li>`).join('')}</ul></div>`).join('');
-const L=(n,u)=>`<a href="${u}">${esc(n)}</a>`;
+const W="Write it up: what you did, a screenshot, and what you learned. Copy the lab template in the GitHub repo, then post it on Cyberr.";
+const TPL="https://github.com/Agavion/purple-team-lab/tree/main/labs/_template";
 const roadmap=[
- {n:"Foundations",st:["fundamentals"],learn:"How networks talk (TCP/IP, DNS, HTTP, subnets), the Linux command line, Windows and Active Directory basics, a little Python and Bash.",red:"Read traffic and find your way around any machine you land on.",blue:"Know what normal looks like, so you can spot what isn't.",prove:"Build your home lab (Kali, Ubuntu, Windows in VirtualBox) and capture your own traffic in Wireshark.",res:[["TryHackMe Pre Security","https://tryhackme.com/path/outline/presecurity"],["OverTheWire Bandit","https://overthewire.org/wargames/bandit/"]]},
- {n:"Security basics and logs",st:["logs-siem"],learn:"Core security concepts at Security+ level, then where evidence lives: Windows event logs, Sysmon and a SIEM.",red:"Understand which of your actions leave traces.",blue:"Collect logs from every lab machine into Wazuh or Splunk.",prove:"Install Sysmon and Wazuh, fail a login on purpose, and find it in the SIEM.",res:[["Professor Messer Security+","https://www.professormesser.com"],["TryHackMe SOC Level 1","https://tryhackme.com/path/outline/soclevel1"]]},
- {n:"Recon and web attacks",st:["recon-web"],learn:"Scanning, enumeration and the OWASP Top 10.",red:"Nmap scans, then SQL injection and XSS against a practice app with Burp Suite.",blue:"Catch the scan and the injection in web server and IDS (Suricata) logs.",prove:"SQL injection on DVWA, plus the Suricata alert that caught it.",res:[["PortSwigger Academy","https://portswigger.net/web-security"],["TryHackMe Jr Penetration Tester","https://tryhackme.com/path/outline/jrpenetrationtester"]]},
- {n:"Exploitation and detection rules",st:["exploit-privesc","detection-eng"],learn:"Getting a foothold and escalating privileges, and writing your own detections.",red:"Linux and Windows privilege escalation: sudo misconfigurations, weak services, stored credentials.",blue:"Write Sigma rules and test them by firing Atomic Red Team at your lab.",prove:"A privilege escalation and the Sigma rule that fires on it, both in the repo.",res:[["HTB Academy","https://academy.hackthebox.com"],["Atomic Red Team","https://github.com/redcanaryco/atomic-red-team"],["Sigma","https://github.com/SigmaHQ/sigma"]]},
- {n:"Active Directory, attack and defense",st:["ad-attacks"],learn:"How real company networks run on Active Directory, and why attackers aim for it.",red:"BloodHound, Kerberoasting and pass-the-hash in your own lab domain.",blue:"Detect them: event 4769 with RC4 tickets, unusual logons (4624), new admin group members.",prove:"The Kerberoasting purple lab: attack, detection and the gMSA fix.",res:[["HTB Academy AD modules","https://academy.hackthebox.com"],["MITRE ATT&CK","https://attack.mitre.org"]]},
- {n:"Incident response and full emulation",st:["incident-response"],learn:"Running a whole attack chain end to end, then investigating it like a real incident.",red:"Emulate an attacker group's playbook with Caldera.",blue:"Triage it, build a timeline and write the incident report.",prove:"An incident report a SOC lead would accept, for an attack you ran yourself.",res:[["MITRE Caldera","https://caldera.mitre.org"],["CyberDefenders","https://cyberdefenders.org"],["LetsDefend","https://letsdefend.io"]]}
+ {n:"Basics: computers and networks",why:"Everything else sits on this.",steps:[
+  ["Do TryHackMe's free Pre Security path","Learn how networks and the web work, in your browser.","https://tryhackme.com/path/outline/presecurity"],
+  ["Play OverTheWire Bandit, levels 0 to 10","A game that teaches you the Linux command line.","https://overthewire.org/wargames/bandit/"],
+  ["Build your home lab","Install VirtualBox, then a Kali Linux and a Windows virtual machine.","https://www.virtualbox.org"],
+  ["Write up your lab setup",W,TPL]]},
+ {n:"Security basics, and seeing attacks in logs",why:"Before you attack anything, learn where attacks leave footprints.",steps:[
+  ["Watch Professor Messer's free Security+ videos","Start with the first two sections: threats and security basics.","https://www.professormesser.com"],
+  ["Install Sysmon on your Windows machine","A free Microsoft tool that records what happens on the computer.","https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"],
+  ["Install Wazuh and send your logs to it","Wazuh collects logs from all your lab machines in one place.","https://documentation.wazuh.com/current/quickstart.html"],
+  ["Catch your first 'attack'","Type the wrong password five times, find those failed logins in Wazuh, and write it up.",TPL]]},
+ {n:"Attack and defend a website",why:"Your first full purple loop: break in, then catch yourself.",steps:[
+  ["Do PortSwigger's SQL injection labs","Free, guided labs on the most famous web attack.","https://portswigger.net/web-security/sql-injection"],
+  ["Hack a practice site in your lab","Install DVWA, a deliberately weak website, and pull off a SQL injection.","https://github.com/digininja/DVWA"],
+  ["Catch it with an alarm","Install Suricata, run the attack again, and find the alert it raises.","https://suricata.io"],
+  ["Write up the attack, the alarm and the fix",W,TPL]]},
+ {n:"Go deeper, and write your own alarms",why:"Getting admin rights, and building detections nobody handed you.",steps:[
+  ["Do TryHackMe's Linux privilege escalation room","Learn how a normal user becomes the admin (root).","https://tryhackme.com/room/linprivesc"],
+  ["Become root in your own lab","Set up a weak sudo rule on purpose and use it.","https://tryhackme.com/room/linprivesc"],
+  ["Write a Sigma rule that catches it","Sigma is the common language for detection rules. Test yours with Atomic Red Team.","https://github.com/SigmaHQ/sigma"],
+  ["Write it up, with the rule attached",W,TPL]]},
+ {n:"Company networks (Active Directory)",why:"Most companies run on this, so attackers go straight for it.",steps:[
+  ["Build a small company network","Install a free trial of Windows Server and make it a domain controller.","https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2022"],
+  ["Map it and attack it","Use BloodHound to find a weak spot, then Kerberoast a service account.","https://github.com/SpecterOps/BloodHound"],
+  ["Catch the attack","Find Windows event 4769 in your logs and turn it into a rule.","https://attack.mitre.org/techniques/T1558/003/"],
+  ["Fix it and write it up","Give the account a long password (or a gMSA), attack again, and show that it fails.",TPL]]},
+ {n:"Run a full attack, then investigate it",why:"The real job: piece together what happened, start to finish.",steps:[
+  ["Run an automated attack with MITRE Caldera","It plays a real attacker's steps against your lab.","https://caldera.mitre.org"],
+  ["Investigate it","Use your logs to build a timeline of what the attacker did.","https://attack.mitre.org"],
+  ["Practise on real incidents","Try a few CyberDefenders or LetsDefend investigations.","https://cyberdefenders.org"],
+  ["Write an incident report","The kind a security team lead would accept. This one goes on your resume.",TPL]]}
 ];
-const CK=[["learn","Learned it"],["red","Red done"],["blue","Blue done"],["prove","Proved it"]];
-const KEY="ptl-my-progress-v1";
+const KEY="ptl-my-progress-v2";
 let ticks={};try{ticks=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+try{const old=JSON.parse(localStorage.getItem("ptl-my-progress-v1")||"null");if(old&&!localStorage.getItem(KEY)){const m={learn:0,red:1,blue:2,prove:3};for(const k in old){const[i,t]=k.split('-');if(t in m)ticks[`${i}-${m[t]}`]=1}localStorage.setItem(KEY,JSON.stringify(ticks))}}catch(e){}
 const saveTicks=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
-$("levels").addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;if(e.target.checked)ticks[k]=1;else delete ticks[k];saveTicks();mine()});
-$("mineReset").addEventListener('click',()=>{ticks={};saveTicks();mine()});
-function levels(p){
- const all=[...p.stages.shared,...p.stages.red,...p.stages.blue],by=Object.fromEntries(all.map(s=>[s.id,s]));
- let cur=-1;
- const done=roadmap.map(l=>l.st.every(id=>by[id]&&by[id].done>=by[id].target));
- cur=done.indexOf(false);
- $("levels").innerHTML=roadmap.map((l,i)=>{const k=done[i]?'done':i==cur?'now':'later';const cnt=l.st.map(id=>by[id]?`${by[id].done}/${by[id].target}`:'').join(' and ');const st=k=='done'?'Complete':k=='now'?`You are here: ${cnt} write-ups`:`Unlocks after level ${i}`;
-  return`<li class="lv ${k}"><span class="dot">${k=='done'?'✓':i+1}</span><h3>${esc(l.n)}</h3><div class="st">${st}</div><div class="lvg"><div><b>Learn</b>${esc(l.learn)}</div><div><b class="r">Red</b>${esc(l.red)}</div><div><b class="b">Blue</b>${esc(l.blue)}</div><div class="pr"><b class="p">Prove it</b>${esc(l.prove)}</div></div><div class="rs">Start with: ${l.res.map(([n,u])=>L(n,u)).join('')}</div><div class="ck"><span>My progress:</span>${CK.map(([k,t])=>`<label><input type="checkbox" id="ck-${i}-${k}" data-k="${i}-${k}">${t}</label>`).join('')}</div></li>`}).join('');
- mine();
+const TOTAL=roadmap.reduce((a,l)=>a+l.steps.length,0);
+const isDone=(i,j)=>!!ticks[`${i}-${j}`];
+const lvlDone=i=>roadmap[i].steps.every((_,j)=>isDone(i,j));
+function nextStep(){for(let i=0;i<roadmap.length;i++)for(let j=0;j<roadmap[i].steps.length;j++)if(!isDone(i,j))return[i,j];return null}
+let open=null;
+function levels(){
+ const nx=nextStep(),cur=nx?nx[0]:-1,n=Object.keys(ticks).length;
+ if(nx){const[i,j]=nx,[t,d,u]=roadmap[i].steps[j];
+  $("next").innerHTML=`<div><small>Your next step · Level ${i+1}, step ${j+1} of 4</small><h3>${esc(t)}</h3><p>${esc(d)}</p></div><div class="go"><a class="btn" href="${u}">Open it</a><button type="button" class="done" data-i="${i}" data-j="${j}">I did it</button></div>`}
+ else $("next").innerHTML=`<div><small>All ${TOTAL} steps done</small><h3>You finished the roadmap.</h3><p>Time to apply for purple team, SOC and junior pentest jobs, with your write-ups as proof.</p></div>`;
+ $("levels").innerHTML=roadmap.map((l,i)=>{const c=l.steps.filter((_,j)=>isDone(i,j)).length,k=lvlDone(i)?'done':i==cur?'now':'',o=open==null?i==cur:open==i;
+  return`<details class="lvl ${k}" data-i="${i}"${o?' open':''}><summary><span class="dot">${k=='done'?'✓':i+1}</span><div><h3>${esc(l.n)}</h3><small>${esc(l.why)}</small></div><span class="cnt">${c}/4</span></summary><ol class="steps">${l.steps.map(([t,d,u],j)=>`<li class="${isDone(i,j)?'ok':''}"><input type="checkbox" id="st-${i}-${j}" data-i="${i}" data-j="${j}"${isDone(i,j)?' checked':''}><label for="st-${i}-${j}"><b>${esc(t)}</b><span>${esc(d)}</span> <a href="${u}">Open</a></label></li>`).join('')}</ol></details>`}).join('');
+ document.querySelector('#roadmap .note').firstChild.textContent=`${n} of ${TOTAL} steps done. Your ticks are saved in this browser only. Share what you finish on `;
 }
-function mine(){
- const box=[...document.querySelectorAll('.ck input')];
- box.forEach(b=>b.checked=!!ticks[b.dataset.k]);
- const n=box.filter(b=>b.checked).length;
- $("mineN").textContent=n;
- $("mineN").nextElementSibling.textContent=` of ${box.length} steps done on your own path`;
- $("mineBar").style.width=(box.length?100*n/box.length:0)+'%';
-}
+function tick(i,j,on){const k=`${i}-${j}`;if(on)ticks[k]=1;else delete ticks[k];saveTicks();levels()}
+$("levels").addEventListener('change',e=>{const d=e.target.dataset;if(d&&d.i!=null){open=+d.i;tick(d.i,d.j,e.target.checked)}});
+$("levels").addEventListener('toggle',e=>{if(e.target.open)open=+e.target.dataset.i},true);
+$("next").addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){open=null;tick(b.dataset.i,b.dataset.j,true);$("next").querySelector('h3')?.focus?.()}});
+levels();
 function render(p){
- levels(p);
  const T=p.tactics;
  $("cells").innerHTML=T.map(t=>{const k=t.red&&t.blue?'both':t.red?'red':t.blue?'blue':'';const lab=k=='both'?'Attack and detect':k=='red'?'Attack only':k=='blue'?'Detect only':'Not yet';return`<div class="cell ${k}"><b>${esc(t.name)}</b><div><small>${lab}</small><div class="d"><i></i><i></i></div></div></div>`}).join('');
  const nr=T.filter(t=>t.red).length,nb=T.filter(t=>t.blue).length,np=T.filter(t=>t.red&&t.blue).length;

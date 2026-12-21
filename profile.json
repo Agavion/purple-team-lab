@@ -3,25 +3,90 @@
   "role": "Training for purple team",
   "cyberr_referral": "https://cyberr.ai/join/CYBERR-3323-D3DA",
   "links": [
-    {"name": "LinkedIn", "about": "Experience and recommendations", "url": "https://www.linkedin.com/in/alejandro-nunez-63391a217/"},
-    {"name": "Cyberr", "about": "Profile and posts", "url": "https://cyberr.ai/u/alejandro"},
-    {"name": "GitHub", "about": "Write-ups, rules, lab configs", "url": "https://github.com/Agavion/purple-team-lab"},
-    {"name": "TryHackMe", "about": "Public rank and badges", "url": ""},
-    {"name": "Hack The Box", "about": "Machines and Academy", "url": ""},
-    {"name": "LetsDefend", "about": "SOC alert triage", "url": ""},
-    {"name": "Certifications", "about": "Verification links", "url": ""}
+    {
+      "name": "LinkedIn",
+      "about": "Experience and recommendations",
+      "url": "https://www.linkedin.com/in/alejandro-nunez-63391a217/"
+    },
+    {
+      "name": "Cyberr",
+      "about": "Profile and posts",
+      "url": "https://cyberr.ai/u/alejandro"
+    },
+    {
+      "name": "GitHub",
+      "about": "Write-ups, rules, lab configs",
+      "url": "https://github.com/Agavion/purple-team-lab"
+    },
+    {
+      "name": "TryHackMe",
+      "about": "Public rank and badges",
+      "url": "https://tryhackme.com/p/rip.franky"
+    },
+    {
+      "name": "Hack The Box",
+      "about": "Machines and Academy",
+      "url": ""
+    },
+    {
+      "name": "LetsDefend",
+      "about": "SOC alert triage",
+      "url": ""
+    },
+    {
+      "name": "Certifications",
+      "about": "Verification links",
+      "url": ""
+    }
   ],
   "stages": {
-    "shared": [{"id": "fundamentals", "name": "Shared fundamentals", "about": "Networking, Linux, Windows and Active Directory, scripting in Python and PowerShell", "target": 8}],
+    "shared": [
+      {
+        "id": "fundamentals",
+        "name": "Shared fundamentals",
+        "about": "Networking, Linux, Windows and Active Directory, scripting in Python and PowerShell",
+        "target": 8
+      }
+    ],
     "red": [
-      {"id": "recon-web", "name": "Recon and web attacks", "about": "Nmap, Burp Suite, OWASP Top 10", "target": 6},
-      {"id": "exploit-privesc", "name": "Exploitation and privilege escalation", "about": "Linux and Windows privesc, Metasploit", "target": 6},
-      {"id": "ad-attacks", "name": "Active Directory attacks", "about": "Kerberoasting, pass-the-hash, BloodHound", "target": 5}
+      {
+        "id": "recon-web",
+        "name": "Recon and web attacks",
+        "about": "Nmap, Burp Suite, OWASP Top 10",
+        "target": 6
+      },
+      {
+        "id": "exploit-privesc",
+        "name": "Exploitation and privilege escalation",
+        "about": "Linux and Windows privesc, Metasploit",
+        "target": 6
+      },
+      {
+        "id": "ad-attacks",
+        "name": "Active Directory attacks",
+        "about": "Kerberoasting, pass-the-hash, BloodHound",
+        "target": 5
+      }
     ],
     "blue": [
-      {"id": "logs-siem", "name": "Logs and SIEM", "about": "Sysmon, Windows events, Wazuh or Splunk", "target": 6},
-      {"id": "detection-eng", "name": "Detection engineering", "about": "Sigma rules, testing against Atomic Red Team", "target": 6},
-      {"id": "incident-response", "name": "Incident response", "about": "Triage, timelines, memory and disk forensics", "target": 5}
+      {
+        "id": "logs-siem",
+        "name": "Logs and SIEM",
+        "about": "Sysmon, Windows events, Wazuh or Splunk",
+        "target": 6
+      },
+      {
+        "id": "detection-eng",
+        "name": "Detection engineering",
+        "about": "Sigma rules, testing against Atomic Red Team",
+        "target": 6
+      },
+      {
+        "id": "incident-response",
+        "name": "Incident response",
+        "about": "Triage, timelines, memory and disk forensics",
+        "target": 5
+      }
     ]
   }
 }
